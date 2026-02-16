@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Wanderlust Travels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff6b6b;
+            --dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f8f9fa;
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* --- YOUR AUTHENTIC NAVBAR CSS --- */
+        header {
+            position: sticky;
+            top: 20px; 
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 0; 
+        }
+
+        nav {
+            background: rgb(190 207 214 / 75%);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            padding: 12px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2d3436;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover { color: var(--accent); }
+        nav a:hover::after { width: 100%; }
+
+        /* --- GALLERY CONTENT STYLING --- */
+        main {
+            max-width: 1200px;
+            margin: 100px auto 80px;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-intro {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        section h2::after {
+            content: "";
+            height: 2px;
+            flex-grow: 1;
+            background: linear-gradient(to right, var(--accent), transparent);
+        }
+
+        /* The Image Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .img-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 300px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* Hover Effect */
+        .img-wrapper:hover img {
+            transform: scale(1.1);
+        }
+
+        .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .img-wrapper:hover .img-caption {
+            opacity: 1;
+        }
+
+        .section-desc {
+            margin-top: 15px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* --- YOUR AUTHENTIC FOOTER CSS --- */
+        footer {
+            background: #1e272e;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+
+        footer p { opacity: 0.7; letter-spacing: 1.5px; margin: 0; }
+
+        @media (max-width: 600px) {
+            .grid-container { grid-template-columns: 1fr; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="packages.html">Our Packages</a></li>
+                <li><a href="pricing.html">Compare Prices</a></li> 
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Our Travel Gallery</h1>
+        <p class="gallery-intro">A glimpse into the breathtaking destinations we've explored with our clients over the last 10 years.</p>
+
+        <section>
+            <h2>North: Peaks and Valleys</h2>
+            <div class="grid-container">
+                <div class="img-wrapper">
+                    <img src="https://i.ytimg.com/vi/HWjViNQDl6k/maxresdefault.jpg" alt="Snowy Mountains">
+                    <div class="img-caption">Majestic Himalayan Peaks</div>
+                </div>
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=800&fit=crop" alt="Serene Valley">
+                    <div class="img-caption">Serene Valleys of Himachal</div>
+                </div>
+            </div>
+            <p class="section-desc">Capturing the essence of the Himalayas.</p>
+        </section>
+
+        <section>
+            <h2>East: Greenery and Culture</h2>
+            <div class="grid-container">
+                <div class="img-wrapper">
+                    <img src="https://cdn.shopify.com/s/files/1/0603/2582/2634/files/tea_garden_480x480.jpg?v=1713596488" alt="Tea Gardens">
+                    <div class="img-caption">Lush Tea Gardens of Darjeeling</div>
+                </div>
+                <div class="img-wrapper">
+                    <img src="https://kj1bcdn.b-cdn.net/media/9718/beautiful-tea-plantations.jpg" alt="Architecture">
+                    <div class="img-caption">Traditional Eastern Heritage</div>
+                </div>
+            </div>
+            <p class="section-desc">The heart of heritage and nature.</p>
+        </section>
+
+        <section>
+            <h2>West: Deserts and Forts</h2>
+            <div class="grid-container">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?q=80&w=800&fit=crop" alt="Sand Dunes">
+                    <div class="img-caption">Golden Sand Dunes of Thar</div>
+                </div>
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?q=80&w=800&fit=crop" alt="Fort Sunset">
+                    <div class="img-caption">Sunset at Rajasthan Forts</div>
+                </div>
+            </div>
+            <p class="section-desc">Exploring the vibrant colors of the West.</p>
+        </section>
+
+        <section>
+            <h2>South: Backwaters and Temples</h2>
+            <div class="grid-container">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?q=80&w=800&fit=crop" alt="Backwaters">
+                    <div class="img-caption">Peaceful Kerala Backwaters</div>
+                </div>
+                <div class="img-wrapper">
+                    <img src="https://thumbs.dreamstime.com/b/wide-shot-hindu-temple-cravings-20446252.jpg" alt="Temple Carvings">
+                    <div class="img-caption">Intricate Temple Architecture</div>
+                </div>
+            </div>
+            <p class="section-desc">Relaxation meets spiritual history.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Wanderlust Travels. 10 Years, Thousands of Stories.</p>
+    </footer>
+
+</body>
+</html>

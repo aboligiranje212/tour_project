@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Wanderlust Travels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff6b6b;
+            --dark: #2d3436;
+            --glass-bg: rgb(190 207 214 / 75%);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f8f9fa;
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* --- YOUR AUTHENTIC NAVBAR CSS --- */
+        header {
+            position: sticky;
+            top: 20px; 
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            padding: 12px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2d3436;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        /* --- ABOUT PAGE STYLING --- */
+        main {
+            max-width: 1000px;
+            margin: 100px auto 80px;
+            padding: 0 20px;
+        }
+
+        .hero-text {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #636e72;
+        }
+
+        /* Story Section */
+        .story-section {
+            background: white;
+            padding: 60px;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .year-badge {
+            background: var(--accent);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .year-badge span {
+            display: block;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Mission & Vision Grid */
+        .vision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .vision-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 30px;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .vision-card h2 {
+            margin-top: 0;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        /* Why Choose Us List */
+        .features-section {
+            background: var(--dark);
+            color: white;
+            padding: 60px;
+            border-radius: 40px;
+        }
+
+        .features-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-num {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* --- YOUR AUTHENTIC FOOTER CSS --- */
+        footer {
+            background: #1e272e;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+
+        footer p { opacity: 0.7; letter-spacing: 1.5px; margin: 0; }
+
+        @media (max-width: 768px) {
+            .story-section { flex-direction: column; padding: 30px; text-align: center; }
+            .vision-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="packages.html">Our Packages</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero-text">
+            <h1>Our Story</h1>
+            <p>Crafting unforgettable journeys since 2016.</p>
+        </div>
+
+        <section class="story-section">
+            <div class="year-badge">
+                <span>10</span>
+                Years
+            </div>
+            <div>
+                <h2>A Decade of Journeys</h2>
+                <p>
+                    Established in 2016, <strong>Wanderlust Travels</strong> began with a single mission: to make 
+                    world-class travel accessible to everyone. Over the last 10 years, we have 
+                    helped thousands of travelers find their path across the North, East, West, and South regions.
+                </p>
+            </div>
+        </section>
+
+        <div class="vision-grid">
+            <section class="vision-card">
+                <h2>Our Mission</h2>
+                <p>To provide safe, authentic, and life-changing travel experiences that connect people with the soul of a destination.</p>
+            </section>
+            <section class="vision-card">
+                <h2>Our Vision</h2>
+                <p>To become the leading sustainable travel partner, ensuring the beauty of our regions remains for the next generation of explorers.</p>
+            </section>
+        </div>
+
+        <section class="features-section">
+            <h2>Why Choose Us?</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-num">01</span>
+                    <p>10 Years of Industry Expertise</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">02</span>
+                    <p>Localized Regional Knowledge</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">03</span>
+                    <p>24/7 On-Tour Support</p>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">04</span>
+                    <p>Sustainable Practices</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Wanderlust Travels. A decade of making memories.</p>
+    </footer>
+
+</body>
+</html>

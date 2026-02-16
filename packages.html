@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Packages | Wanderlust Travels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- KEEPING YOUR COMMON NAVBAR CSS --- */
+        :root {
+            --accent: #ff6b6b;
+            --dark: #2d3436;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f8f9fa;
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+            /* --- Modern Glass Navbar --- */
+header {
+    position: sticky;
+    top: 20px; 
+    z-index: 1000;
+    display: flex;
+    justify-content: center; /* Centers the menu pill */
+    padding: 0; 
+}
+
+nav {
+    background: rgb(190 207 214 / 75%); /* Translucent white */
+    backdrop-filter: blur(12px) saturate(160%); /* Frosted glass effect */
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    padding: 12px 40px;
+    border-radius: 50px; /* Pill shape */
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); /* Floating shadow */
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #2d3436;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1.2px;
+    position: relative;
+    padding: 5px 0;
+    transition: all 0.3s ease;
+}
+
+/* The Animated Underline */
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #ff6b6b; /* Matching your theme's red accent */
+    transition: all 0.3s ease;
+    transform: translateX(-50%); /* Centers the expansion */
+}
+
+nav a:hover {
+    color: #ff6b6b;
+}
+
+nav a:hover::after {
+    width: 100%; /* Expands from center out */
+}
+
+/* Active Page Indicator */
+nav li.active a {
+    color: #ff6b6b;
+}
+
+nav li.active a::after {
+    width: 100%;
+}    
+
+/* --- SIDE-BY-SIDE SPLIT DESIGN --- */
+main {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        main h1 {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1e272e;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+
+        section {
+            background: #e2dfdf;
+            border-radius: 30px;
+            margin-bottom: 40px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; /* Split layout */
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            border: 1px solid #f1f2f6;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+            border-color: var(--accent);
+        }
+
+        /* Decorative Background Number or Icon Placeholder */
+        section::before {
+            content: 'TRAVEL';
+            position: absolute;
+            right: -20px;
+            bottom: -10px;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(0,0,0,0.02);
+            z-index: 0;
+        }
+
+        .pkg-info h2 {
+            margin: 0 0 10px 0;
+            font-size: 1.8rem;
+            line-height: 1.2;
+        }
+
+        .pkg-duration {
+            display: inline-block;
+            background: #f1f2f6;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #636e72;
+        }
+
+        /* Highlights as "Tags" */
+        section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 12px;
+            z-index: 1;
+            position: relative;
+        }
+
+        section li {
+            border: none; /* Removed the dashed line */
+            padding: 0;
+            display: block;
+        }
+
+        /* Hide the "Highlights:" label text to keep it clean, or style it as a header */
+        section li strong {
+            display: block;
+            margin-bottom: 10px;
+            width: 100%;
+            font-size: 0.9rem;
+            color: #2d3436;
+        }
+
+        /* Styling the highlight details as badges */
+        .highlight-item {
+            display: inline-block;
+            background: white;
+            border: 2px solid #f1f2f6;
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: #2d3436;
+            transition: 0.3s;
+        }
+
+        section:hover .highlight-item {
+            border-color: var(--accent);
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        /* Pricing Style */
+        .price-tag {
+            margin-top: 20px;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Regional Accents */
+        #north .pkg-duration { border-left: 4px solid #74b9ff; }
+        #east .pkg-duration { border-left: 4px solid #55efc4; }
+        #west .pkg-duration { border-left: 4px solid #fdcb6e; }
+        #south .pkg-duration { border-left: 4px solid #ff7675; }
+
+        /* Responsive Fix */
+        @media (max-width: 800px) {
+            section {
+                grid-template-columns: 1fr;
+                padding: 30px;
+                gap: 20px;
+            }
+        }
+
+        /* --- KEEPING YOUR COMMON FOOTER CSS --- */
+        footer {
+            background: #1e272e;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+
+        footer p { opacity: 0.7; letter-spacing: 1.5px; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="packages.html">Our Packages</a></li>
+                <li><a href="pricing.html">Compare Prices</a></li> 
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main>
+        <h1>Our Signature Regional Packages</h1>
+        <p class="subtitle">Explore the diverse beauty of our destinations. Each package is curated with 10 years of travel expertise.</p>
+        
+        <p style="text-align: center; margin-bottom: 40px;">
+            <em>Quick Link: <a href="pricing.html" style="color: var(--accent); font-weight: bold; text-decoration: none;">View Price & Duration Comparison Table</a></em>
+        </p>
+
+        <section id="north">
+            <div class="pkg-info">
+                <h2>North: The Himalayan Heights</h2>
+                <span class="pkg-duration">7 Days / 6 Nights</span>
+                <div class="price-tag">Price: Inquire for details</div>
+            </div>
+            <ul>
+                <li><strong>Main Highlights:</strong></li>
+                <li class="highlight-item">Mountain Trekking</li>
+                <li class="highlight-item">Monastery Visits</li>
+                <li class="highlight-item">River Rafting</li>
+            </ul>
+        </section>
+
+        <section id="east">
+            <div class="pkg-info">
+                <h2>East: The Cultural Cradle</h2>
+                <span class="pkg-duration">6 Days / 5 Nights</span>
+                <div class="price-tag">Price: Inquire for details</div>
+            </div>
+            <ul>
+                <li><strong>Main Highlights:</strong></li>
+                <li class="highlight-item">Tea Garden Tours</li>
+                <li class="highlight-item">Wildlife Sanctuaries</li>
+                <li class="highlight-item">Tribal Heritage</li>
+            </ul>
+        </section>
+
+        <section id="west">
+            <div class="pkg-info">
+                <h2>West: The Golden Sands</h2>
+                <span class="pkg-duration">5 Days / 4 Nights</span>
+                <div class="price-tag">Price: Inquire for details</div>
+            </div>
+            <ul>
+                <li><strong>Main Highlights:</strong></li>
+                <li class="highlight-item">Desert Camping</li>
+                <li class="highlight-item">Fort Exploration</li>
+                <li class="highlight-item">Beach Sunsets</li>
+            </ul>
+        </section>
+
+        <section id="south">
+            <div class="pkg-info">
+                <h2>South: The Tropical Paradise</h2>
+                <span class="pkg-duration">8 Days / 7 Nights</span>
+                <div class="price-tag">Price: Inquire for details</div>
+            </div>
+            <ul>
+                <li><strong>Main Highlights:</strong></li>
+                <li class="highlight-item">Backwater Cruises</li>
+                <li class="highlight-item">Spice Plantations</li>
+                <li class="highlight-item">Ancient Temples</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Wanderlust Travels. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

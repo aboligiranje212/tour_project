@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Packages | Wanderlust Travels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #ff6b6b;
+            --dark: #2d3436;
+            --blue: #3498db;
+            --green: #2ecc71;
+            --orange: #f39c12;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f0f2f5;
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- YOUR AUTHENTIC NAVBAR CSS --- */
+        header {
+            position: sticky;
+            top: 20px; 
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav {
+            background: rgb(190 207 214 / 75%);
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            padding: 12px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2d3436;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        /* --- MODERN PRICING GRID --- */
+        main {
+            max-width: 1200px;
+            margin: 100px auto 80px;
+            padding: 0 20px;
+        }
+
+        .header-area {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .compare-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-top: 8px solid var(--accent);
+        }
+
+        .compare-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Variant Colors */
+        .card-north { border-top-color: var(--blue); }
+        .card-east { border-top-color: var(--green); }
+        .card-west { border-top-color: var(--orange); }
+
+        .compare-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .duration-badge {
+            display: inline-block;
+            background: #f1f2f6;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f8f9fa;
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+
+        .feature-list li strong {
+            display: block;
+            color: var(--dark);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .btn-book {
+            background: var(--dark);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-book:hover {
+            background: var(--accent);
+        }
+
+        /* --- YOUR AUTHENTIC FOOTER CSS --- */
+        footer {
+            background: #1e272e;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+
+        footer p { opacity: 0.7; letter-spacing: 1.5px; margin: 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="packages.html">Our Packages</a></li>
+                <li><a href="pricing.html">Compare Prices</a></li> 
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="header-area">
+            <h1>Compare Our Regional Tours</h1>
+            <p>Optimized routes curated from 10 years of travel expertise.</p>
+        </div>
+
+        <div class="comparison-grid">
+            <div class="compare-card card-north">
+                <h2>North Wonders</h2>
+                <span class="duration-badge">7 Days / 6 Nights</span>
+                <ul class="feature-list">
+                    <li><strong>Best Time</strong> March - June</li>
+                    <li><strong>Stay</strong> Mountain Resorts</li>
+                    <li><strong>Level</strong> Moderate</li>
+                    <li><strong>Highlight</strong> River Rafting</li>
+                </ul>
+                <a href="contact.html" class="btn-book">Inquire Now</a>
+            </div>
+
+            <div class="compare-card card-east">
+                <h2>East Heritage</h2>
+                <span class="duration-badge">6 Days / 5 Nights</span>
+                <ul class="feature-list">
+                    <li><strong>Best Time</strong> Oct - March</li>
+                    <li><strong>Stay</strong> Heritage Bungalows</li>
+                    <li><strong>Level</strong> Easy</li>
+                    <li><strong>Highlight</strong> Tea Gardens</li>
+                </ul>
+                <a href="contact.html" class="btn-book">Inquire Now</a>
+            </div>
+
+            <div class="compare-card card-west">
+                <h2>West Escapes</h2>
+                <span class="duration-badge">5 Days / 4 Nights</span>
+                <ul class="feature-list">
+                    <li><strong>Best Time</strong> Nov - Feb</li>
+                    <li><strong>Stay</strong> Desert Camps</li>
+                    <li><strong>Level</strong> Easy</li>
+                    <li><strong>Highlight</strong> Camel Safari</li>
+                </ul>
+                <a href="contact.html" class="btn-book">Inquire Now</a>
+            </div>
+
+            <div class="compare-card">
+                <h2>South Retreats</h2>
+                <span class="duration-badge">8 Days / 7 Nights</span>
+                <ul class="feature-list">
+                    <li><strong>Best Time</strong> Sept - March</li>
+                    <li><strong>Stay</strong> Backwater Resorts</li>
+                    <li><strong>Level</strong> Easy</li>
+                    <li><strong>Highlight</strong> Houseboats</li>
+                </ul>
+                <a href="contact.html" class="btn-book">Inquire Now</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Wanderlust Travels. Trusted for 10 years.</p>
+    </footer>
+
+</body>
+</html>
